@@ -14,3 +14,6 @@ test('interface sem cor de destaque fixa (fora de var()) nos painéis revisados'
 test('ui_polish carregado por último: avisos limitados, nomes acessíveis, "Mais ▾"', function () {
   var m = rd('web/js/ui_mais.js'), p = rd('web/js/ui_polish.js'); ok(/'ui_polish'\]/.test(m)); ok(/live.length > 3/.test(p) && /aria-label/.test(p) && /role', 'toolbar'/.test(p) && /Mais ▾/.test(p));
 });
+test('v1.9.15: "Mais ▾" reaproveitado (sem recriar a cada ajuste nem laço com o observador)', function () {
+  var p = rd('web/js/ui_polish.js'); ok(!/old\.remove\(\)/.test(p), 'não remove o botão'); ok(/lastVis\.nextSibling !== mv/.test(p), 'só move se mudou'); ok(/r\.target\.id === 'hxAB'/.test(p), 'observador ignora a barra');
+});

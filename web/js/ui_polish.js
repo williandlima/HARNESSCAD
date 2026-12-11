@@ -21,8 +21,8 @@
   /* barra ativa em uma linha */
   var busy = false;
   function fitBar() { var bar = document.getElementById('hxAB'); if (!bar || busy || bar.classList.contains('min')) return; busy = true;
-    try { var host = bar.parentElement, old = bar.querySelector('.abmore'); if (old) old.remove();
-      [].forEach.call(bar.querySelectorAll('.abhid'), function (b) { b.classList.remove('abhid'); }); /* classe CSS: a barra (ui_active2) não reexibe */
+    try { var host = bar.parentElement, mv = bar.querySelector('.abmore'); if (mv) mv.classList.add('abhid'); /* reaproveita o botão: recriar gerava mutação e laço */
+      [].forEach.call(bar.querySelectorAll('.abhid'), function (b) { if (b !== mv) b.classList.remove('abhid'); }); /* classe CSS: a barra (ui_active2) não reexibe */
       var main = [].slice.call(bar.querySelectorAll('button[data-i]')), ctx = [].filter.call(bar.querySelectorAll('button[data-a]'), function (b) { return b.style.display !== 'none'; }), hid = [];
       /* espaço livre: até a borda do desenho ou até o painel flutuante aberto (Propriedades) */
       var hr = host.getBoundingClientRect(), right = hr.right; [].forEach.call(document.querySelectorAll('aside.hxPeek'), function (a) { var r = a.getBoundingClientRect(); if (r.left > hr.left + hr.width / 2) right = Math.min(right, r.left); });
@@ -32,15 +32,17 @@
       var C = main.slice(6).reverse().concat(ctx.slice().reverse()), k = 0;
       function over() { var r = bar.getBoundingClientRect(); return r.width > room || r.right > right - 8 || r.left < hr.left + 34; }
       while (over() && k < C.length) { var x = C[k++]; x.classList.add('abhid'); hid.unshift(x);
-        if (!bar.querySelector('.abmore')) { var m = document.createElement('button'); m.className = 'abmore'; m.textContent = 'Mais ▾'; m.title = 'Mais ferramentas e ações'; main[5].insertAdjacentElement('afterend', m); } }
-      var mv = bar.querySelector('.abmore'), lastVis = main.filter(function (b) { return !b.classList.contains('abhid'); }).pop(); if (mv && lastVis) lastVis.insertAdjacentElement('afterend', mv);
-      hid.sort(function (a, c) { return (a.hasAttribute('data-a') ? 1 : 0) - (c.hasAttribute('data-a') ? 1 : 0); }); var more = bar.querySelector('.abmore'); if (more) { more.onclick = function (e) { e.stopPropagation(); var r = more.getBoundingClientRect();
+        if (!mv) { mv = document.createElement('button'); mv.className = 'abmore'; mv.textContent = 'Mais ▾'; mv.title = 'Mais ferramentas e ações'; main[Math.min(5, main.length - 1)].insertAdjacentElement('afterend', mv); }
+        mv.classList.remove('abhid'); }
+      var lastVis = main.filter(function (b) { return !b.classList.contains('abhid'); }).pop(); if (hid.length && lastVis && lastVis.nextSibling !== mv) lastVis.insertAdjacentElement('afterend', mv);
+      hid.sort(function (a, c) { return (a.hasAttribute('data-a') ? 1 : 0) - (c.hasAttribute('data-a') ? 1 : 0); }); var more = hid.length ? mv : null; if (more) { more.onclick = function (e) { e.stopPropagation(); var r = more.getBoundingClientRect();
         UI.ctxMenu ? UI.ctxMenu(r.left, r.bottom + 2, ['Mais ferramentas'].concat(hid.map(function (b) { return [b.title, function () { b.click(); }]; }))) : hid.forEach(function (b) { b.style.display = ''; }); }; }
       bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Ferramentas de desenho'); names(bar);
     } finally { busy = false; } }
   var A = HX.App.prototype, init0 = A.init;
   A.init = function () { init0.apply(this, arguments); var tm = null, go = function () { clearTimeout(tm); tm = setTimeout(function () { fitBar(); names(); }, 60); };
-    if (G.MutationObserver) new MutationObserver(function () { if (!busy) go(); }).observe(document.body, { childList: true, subtree: true });
+    if (G.MutationObserver) new MutationObserver(function (R) { if (busy) return; for (var i = 0; i < R.length; i++) { var r = R[i], n = [].slice.call(r.addedNodes).concat([].slice.call(r.removedNodes));
+      if (!(r.target.id === 'hxAB' && n.length && n.every(function (x) { return x.className === 'abmore'; }))) return go(); } }).observe(document.body, { childList: true, subtree: true });
     G.addEventListener('resize', go); go(); var app = this; app.doc.on('select', function () { setTimeout(go, 150); }); /* o painel de Propriedades abre depois da seleção */
     /* setas ←/→ andam entre os botões da barra ativa */
     document.addEventListener('keydown', function (e) { var b = document.activeElement, bar = document.getElementById('hxAB'); if (!bar || !b || !bar.contains(b) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;

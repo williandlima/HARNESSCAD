@@ -44,3 +44,7 @@ Continuação de `INTERFACE4.md`.
 * **Acessibilidade:** foco visível ao usar o teclado, botões só-ícone com nome para leitor de tela, barra com setas ←/→,
   alvos de clique de pelo menos 24 px (antes 62 botões menores que isso).
 * O desenho (folha, PDF, DXF) não mudou.
+
+## v1.9.15 — correção da revisão de código
+* Barra de ferramentas: o botão **"Mais ▾"** deixou de ser recriado a cada ajuste — a barra não fica mais se
+  reprocessando sem parar (gastava processador) e o "Mais ▾" mantém o foco do teclado.
