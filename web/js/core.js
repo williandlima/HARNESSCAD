@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   var HX = G.HX = G.HX || {};
-  HX.VERSION = '1.9.13';
+  HX.VERSION = '1.9.14';
 
   // Folhas (paisagem: largura x altura em mm)
   HX.SHEETS = {

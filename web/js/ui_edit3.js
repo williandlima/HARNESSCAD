@@ -21,7 +21,7 @@
   var box = null;
   function close() { var b = box; box = null; if (b && b.parentNode) b.parentNode.removeChild(b); }
   function edit(app, x, y, val, ph, save, tab) { close(); var b = box = document.createElement('input'); b.value = val == null ? '' : val; b.placeholder = ph;
-    b.style.cssText = 'position:fixed;z-index:70;left:' + (x + 8) + 'px;top:' + (y - 14) + 'px;width:160px;font:13px sans-serif;padding:2px 5px;border:2px solid #1e6bff;border-radius:4px;background:#fff;color:#000';
+    b.style.cssText = 'position:fixed;z-index:70;left:' + (x + 8) + 'px;top:' + (y - 14) + 'px;width:160px;font:13px sans-serif;padding:2px 5px;border:2px solid var(--acc,#2b6fe8);border-radius:4px;background:#fff;color:#000';
     document.body.appendChild(b); setTimeout(function () { b.focus(); b.select(); }, 0);
     b.onkeydown = function (e) { e.stopPropagation(); if (e.key === 'Escape') close(); else if (e.key === 'Enter' || (e.key === 'Tab' && tab)) { e.preventDefault(); var v = b.value; close(); save(v); if (e.key === 'Tab' && tab) tab(); } };
     b.onblur = function () { if (box === b) close(); }; }

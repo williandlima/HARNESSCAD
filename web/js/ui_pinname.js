@@ -10,7 +10,7 @@
   function close(t) { if (ed) { ed.remove(); ed = null; } if (t) { t._pinName = false; t.pinSel = null; t.view.redraw(); } }
   function openAt(t, c, q) {
     var L = HX.connLayout(c, t.doc.p.unit), v = t.view, r = v.cv.getBoundingClientRect(), P = v.toScreen(q.pt[0], q.pt[1]), right = q.side === 'R';
-    if (!ed) { ed = document.createElement('input'); ed.style.cssText = 'position:fixed;z-index:70;width:150px;font:13px sans-serif;padding:2px 5px;border:2px solid #ff7a00;border-radius:4px;background:#fff;color:#000'; document.body.appendChild(ed); }
+    if (!ed) { ed = document.createElement('input'); ed.style.cssText = 'position:fixed;z-index:70;width:150px;font:13px sans-serif;padding:2px 5px;border:2px solid var(--sel,#d96400);border-radius:4px;background:#fff;color:#000'; document.body.appendChild(ed); }
     ed.style.left = (r.left + P[0] + (right ? 6 : -156)) + 'px'; ed.style.top = (r.top + P[1] - 12) + 'px';
     ed.value = q.pin.name || ''; ed.placeholder = c.ref + ':' + q.n + ' — nome da via'; ed.focus(); ed.select(); var e0 = ed; setTimeout(function () { if (ed === e0) { e0.focus(); e0.select(); } }, 0); /* o mousedown do canvas puxa o foco de volta */
     t.pinSel = { id: c.id, n: q.n, side: q.side }; t.doc.select([c.id]); t.view.redraw();

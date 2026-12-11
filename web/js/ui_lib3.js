@@ -8,7 +8,7 @@
   function esc(v) { return HX.esc(String(v == null ? '' : v)); }
   var CSS = '.tag.ok{background:#2a6a3a;color:#d6f5dc}.tag.no{background:#6a2a2a;color:#f5d6d6}.tag.na{background:#555;color:#ddd}body.light .tag.ok{background:#d9f2df;color:#1d6a33}' +
     'body.light .tag.no{background:#f7dada;color:#8a1f1f}body.light .tag.na{background:#e6e6e6;color:#555}#clist .grp small{display:block;font-weight:normal;opacity:.75;margin-left:14px;font-size:10px}' +
-    '#clist .it small{margin-left:6px}#cstd{font-weight:600}body.light .list .it.on{background:#1e6bff;color:#fff}body.light .list .it.on small{color:#e8eeff}';
+    '#clist .it small{margin-left:6px}#cstd{font-weight:600}body.light .list .it.on{background:var(--acc2);color:#fff}body.light .list .it.on small{color:#e8eeff}';
   function badges(st) { if (st.na) return ''; return '<span class="tag ' + (st.face ? 'ok' : 'no') + '" title="Vista frontal do datasheet">VISTA ' + (st.face ? '✓' : '✗') + '</span>' +
     '<span class="tag ' + (st.side ? 'ok' : 'no') + '" title="Desenho lateral com cotas do datasheet">DESENHO ' + (st.side ? '✓' : '✗') + '</span>'; }
   UI.libRender = function (list, q, std, sel, closed, p) {

@@ -33,3 +33,14 @@ Continuação de `INTERFACE4.md`.
   desenho físico, o ramo nasce com ela. **Com o físico já feito, fica sincronizado:** mudar a medida no esquema muda o
   ramo no físico, e mudar o ramo no físico muda a medida do esquema (Ctrl+Z desfaz). Cota em preto, texto 2,5 mm.
 * Derivação (B) continua sendo do desenho físico.
+
+## v1.9.14 — acabamento da interface (revisão de design)
+* Revisão feita com o plugin de crítica de design: menos "cromo", consistência e acessibilidade.
+* **Barra de ferramentas numa linha só:** o que não cabe (tela menor ou painel de Propriedades aberto) vai para **"Mais ▾"**
+  — a barra não quebra mais em 2–3 linhas nem fica por baixo do painel; ela se centraliza na área livre.
+* **Avisos:** no máximo 3 na tela; aviso repetido vira contador ("×3") em vez de empilhar.
+* **Cores e fontes padronizadas:** tokens de cor nos dois temas (o tema escuro deixou de usar o azul-claro do tema claro),
+  escala de fonte 11/12/14 px, selos e rótulos da barra em 11 px.
+* **Acessibilidade:** foco visível ao usar o teclado, botões só-ícone com nome para leitor de tela, barra com setas ←/→,
+  alvos de clique de pelo menos 24 px (antes 62 botões menores que isso).
+* O desenho (folha, PDF, DXF) não mudou.

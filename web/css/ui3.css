@@ -1,0 +1,21 @@
+/* HarnessCAD - acabamento da interface (v1.9.14, revisão de design): tokens que faltavam nos dois temas, escala de fonte
+   de 3 tamanhos, foco visível no teclado, alvos de clique >= 24 px (WCAG 2.5.8), barra ativa em UMA linha, avisos. */
+:root{--hov:#33405a;--sel:#ff8a1f;--focus:#5aa0ff;--fs-s:11px;--fs-m:12px;--fs-l:14px}
+body.light{--hov:#e3edfd;--sel:#d96400;--focus:#1f5fd6}
+/* foco visível só no teclado (mouse não mostra) */
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+/* alvos de clique */
+#toolbar .rs,#qat .rs{min-height:24px}
+.hxRail button{width:28px!important;height:28px!important}
+#hxFlow button{min-height:24px}
+.hxAct button,.hxSpec button,.hxLib button{min-height:24px}
+/* escala de fonte: 11 / 12 / 14 */
+#hxAB button .lb{font-size:var(--fs-s)!important}
+.tag{font-size:var(--fs-s)}
+#hxAB .abh,#hxAB b{font-size:var(--fs-s)}
+.list .it small{font-size:var(--fs-s)}
+/* barra ativa numa linha só; o que não cabe vai para "Mais ▾" (ui_polish.js) */
+#hxAB{flex-wrap:nowrap!important}#hxAB .abhid{display:none!important}
+#hxAB .abmore{width:auto!important;min-width:52px;padding:0 8px!important;font-size:var(--fs-s);white-space:nowrap;flex:none}
+/* avisos: no máximo 3, um sobre o outro, com contador quando repetem */
+.toast{max-width:420px;font-size:var(--fs-m);transition:bottom .15s}

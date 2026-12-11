@@ -64,7 +64,7 @@ Responda sempre em **português**.
   em UMA aba só (`HX.ribbonKey`). v1.9.7: `wiretext4.js`+`wiretext5.js` (pino já ligado: derivação, pente, contorno), `ui_active2.js`
   (barra móvel, nome nos ícones, grupo Editar), `ui_icons2.js`, `ui_edit3.js` (duplo clique, Posição), `ui_wirelen.js`, `ui_cabspec.js` (bitola do cabo).
   Auditoria: `ferramentas/dev/auditar_botoes.js`. **Biblioteca (v1.9.11)**: só famílias com vista+desenho de
-  datasheet (`lib_scope.js`, `ui_lib3.js`). v1.9.12: `phys_autoscale.js`, `schview.js`, `ui_sch2.js`, `ui_fit.js`, `reports3.js`; `dimsync.js` (cota ⇄ ramo).
+  datasheet (`lib_scope.js`, `ui_lib3.js`). v1.9.12: `phys_autoscale.js`, `schview.js`, `ui_sch2.js`, `ui_fit.js`, `reports3.js`; `dimsync.js`; `ui_polish.js`+`css/ui3.css`.
 - Peça do usuário fora do catálogo (bota/backshell…): `ui_dsimg.js` + `ui_dsimg2.js` (diálogo) e `phys_userpart.js`
   (PN, fabricante, características, vínculo família/carcaça → `HX.PDS['u_<id>']`).
 - Customização da cablagem: `phys_hitems.js` (alças `HX.HGRP`, aplicações `HX.HUSE`, itens do usuário 'USR:ITEM'),
@@ -84,7 +84,7 @@ Responda sempre em **português**.
 - Visual (dev): `ferramentas/dev/render_conector.py "D38999:25-35|26||boot_s" line pfx` → PNG em `/tmp`.
 
 ## Versão
-- `HX.VERSION` em `web/js/core.js`; a cada entrega, subir a versão e acrescentar a seção em `INTERFACE5.md`. Medidas de datasheet estudadas: `docs/datasheets/`.
+- `HX.VERSION` em `web/js/core.js`; a cada entrega, subir a versão e acrescentar a seção em `INTERFACE5.md`. Medidas: `docs/datasheets/`.
 
 ## Empacotamento / entrega (a partir da raiz do repositório)
 1. `python3 ferramentas/pacote/empacotar.py` → `../HarnessCAD.zip` (sem os PNG de `web/img`, que já vão em `web/js/imgpack`).
